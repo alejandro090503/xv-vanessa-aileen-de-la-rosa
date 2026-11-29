@@ -78,9 +78,9 @@ couple = re.search(r'<svg[^>]*>(.*)</svg>', open(HERE + 'couple.svg', encoding='
 gift = re.search(r'<symbol id="ic-gift"[^>]*>(.*?)</symbol>', omar, re.S).group(1)
 
 # ── imágenes
-order_arco = [n for n in range(1, 19) if n not in (4, 11, 17, 18)]
+order_arco = [n for n in range(1, 19) if n not in (6, 11, 17, 18)]
 arco = ''.join('<img class="ft%s" src="vanessa-%d.webp" alt="Vanessa Aileen, foto %d" decoding="async"%s>' % (' on' if i == 0 else '', n, i + 1, '' if i == 0 else ' loading="lazy"') for i, n in enumerate(order_arco))
-wheel_order = [1, 3, 5, 7, 9, 13, 15, 2, 6, 10, 14, 8]
+wheel_order = [1, 4, 8, 3, 12, 5, 16, 7, 14, 9, 15, 13, 2, 10]
 wheel = ''.join('<div class="wheel-card"><img src="vanessa-%d.webp" alt="Vanessa Aileen" loading="lazy"></div>' % n for n in wheel_order)
 
 music_dom = ('<audio id="bg-music" src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/xv-vanessa-aileen-de-la-rosa/cancion.mp3" preload="none" loop></audio>\n'
