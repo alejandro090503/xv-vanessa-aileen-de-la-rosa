@@ -53,7 +53,7 @@
   setInterval(function(){fts[fi].classList.remove('on');fi=(fi+1)%fts.length;fts[fi].classList.add('on')},5000);
 
   /* ---- cuenta regresiva en anillos (16 ene 2027, 3:50 pm) ---- */
-  var target=new Date('2027-01-16T15:50:00-06:00').getTime(),RING=2*Math.PI*52,prevS='';
+  var target=new Date('2027-01-16T15:15:00-06:00').getTime(),RING=2*Math.PI*52,prevS='';
   function pad(n){return String(n).padStart(2,'0')}
   function ring(id,p){var el=document.getElementById(id);if(!el)return;el.style.strokeDashoffset=(RING*(1-Math.max(0,Math.min(1,p)))).toFixed(2)}
   function tick(){
