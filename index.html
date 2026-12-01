@@ -6,7 +6,6 @@
 <title>Mis XV Años · Vanessa Aileen · 16 Enero 2027</title>
 <meta name="description" content="Érase una vez... mis XV años. Sábado 16 de enero de 2027 · Tultitlán, Estado de México.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://xv-vanessa-aileen-de-la-rosa.vercel.app/">
 <meta property="og:title" content="Mis XV Años · Vanessa Aileen">
 <meta property="og:description" content="Érase una vez... mis XV años. Sábado 16 de enero de 2027 · Tultitlán, Estado de México.">
 <meta property="og:image" content="https://xv-vanessa-aileen-de-la-rosa.vercel.app/og-image.jpg?v=sobre">
@@ -623,6 +622,48 @@ body.locked .wrap{opacity:0;transform:scale(1.03)}
 body:not(.locked) .wrap{transition:none!important;box-shadow:none!important}
 @media (hover:none){.ink-bg img{animation:none!important;transform:none!important}}
 
+
+/* ── Celestial: mensaje + códigos QR de acceso ── */
+.cel-msg{margin:16px 0 4px;text-align:left}
+.cel-msg label{display:block;font-family:'Cinzel',serif;font-weight:600;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#8a4552;margin-bottom:8px}
+.cel-msg label small{letter-spacing:.04em;text-transform:none;font-weight:500;opacity:.8}
+.cel-msg textarea{width:100%;min-height:92px;resize:vertical;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(138,69,82,.4);background:#fff;color:#4e2430;font-family:'Jost',sans-serif;font-size:17px;line-height:1.45;outline:none;box-sizing:border-box}
+.cel-msg textarea::placeholder{color:#8a6a70}
+.mqr{margin:22px auto 0;max-width:400px;text-align:center}
+.mqr-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#4e2430;margin:0 0 4px}
+.mqr-hint{font-family:'Jost',sans-serif;font-style:italic;font-size:17px;line-height:1.5;color:#4e2430;margin:0 auto 14px;max-width:320px}
+.mqr-carousel{position:relative;max-width:340px;margin:0 auto}
+.mqr-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 11%}
+.mqr-track::-webkit-scrollbar{display:none}
+.mqr-card{flex:0 0 78%;scroll-snap-align:center;background:#fff;border:1.5px solid rgba(183,110,121,.45);border-radius:14px;padding:16px 12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18);transform:scale(.92);opacity:.55;transition:transform .35s,opacity .35s;box-sizing:border-box}
+.mqr-card.is-active{transform:none;opacity:1}
+.mqr-img{display:block;width:150px;height:150px;margin:0 auto;border-radius:6px}
+.mqr-name{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;line-height:1.25;color:#1d1d1d;margin:10px 0 0;overflow-wrap:anywhere}
+.mqr-mesa{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8a4552;margin:6px 0 0}
+.mqr-code{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#8a4552;margin:9px 0 0}
+.mqr-code span{display:block;margin-top:3px;font-family:'Courier New',monospace;font-size:14px;letter-spacing:1.5px;text-transform:none;color:#1d1d1d}
+.mqr-dl{display:inline-block;margin-top:10px;padding:8px 20px;border:1.5px solid rgba(183,110,121,.45);border-radius:20px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8a4552;text-decoration:none}
+.mqr-nav{position:absolute;top:40%;transform:translateY(-50%);z-index:2;width:32px;height:32px;border-radius:50%;border:1px solid rgba(183,110,121,.45);background:#fff;color:#8a4552;font-size:18px;line-height:1;cursor:pointer}
+.mqr-nav--prev{left:-6px}.mqr-nav--next{right:-6px}
+.mqr-nav:disabled{opacity:0;pointer-events:none}
+.mqr-foot{margin-top:12px}
+.mqr-dots{display:flex;justify-content:center;gap:7px}
+.mqr-dots button{width:7px;height:7px;padding:0;border:0;border-radius:4px;background:rgba(183,110,121,.3);cursor:pointer;transition:width .3s,background .3s}
+.mqr-dots button.is-active{width:20px;background:#8a4552}
+.mqr-count{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#4e2430;margin:9px 0 0}
+.mqr-carousel.is-single .mqr-nav,.mqr-foot.is-single{display:none}
+.mqr-carousel.is-single .mqr-card{flex-basis:84%;transform:none;opacity:1}
+
+/* ── Contador de pases (Celestial) ── */
+.rsv-cont{margin:16px auto 4px;text-align:center}
+.rsv-cont-nota{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.15rem;line-height:1.45;color:var(--text);margin-bottom:10px}
+.rsv-cont-row{display:inline-flex;align-items:center;gap:16px}
+.rsv-cont-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);font-family:'Jost',sans-serif;font-size:1.5rem;line-height:1;color:var(--deep);cursor:pointer;touch-action:manipulation}
+.rsv-cont-btn:disabled{opacity:.35;cursor:not-allowed}
+.rsv-cont-num{font-family:'Cinzel',serif;font-weight:600;font-size:2.4rem;min-width:44px;color:var(--deep)}
+.rsv-cont-pie{font-family:'Jost',sans-serif;font-weight:500;font-size:.9rem;color:var(--deep);margin-top:6px}
+.rsv-input.falta{border-color:#8a2e3a;box-shadow:0 0 0 3px rgba(138,46,58,.15)}
+.cel-msg{margin:18px 0 4px}
 </style>
 </head>
 <body class="locked">
@@ -847,7 +888,17 @@ body:not(.locked) .wrap{transition:none!important;box-shadow:none!important}
             <button class="rsv-tbtn" id="rsv-no" type="button">No podré asistir</button>
           </div>
           <div class="rsv-asig" id="rsv-asig" style="display:none"></div>
+          <div class="rsv-cont" id="rsv-cont" style="display:none">
+            <p class="rsv-cont-nota" id="rsv-cont-nota"></p>
+            <div class="rsv-cont-row" id="rsv-cont-row">
+              <button class="rsv-cont-btn" id="rsv-menos" type="button" aria-label="Un pase menos">−</button>
+              <span class="rsv-cont-num" id="rsv-usar" aria-live="polite">1</span>
+              <button class="rsv-cont-btn" id="rsv-mas" type="button" aria-label="Un pase más">+</button>
+            </div>
+            <p class="rsv-cont-pie" id="rsv-cont-pie"></p>
+          </div>
           <div class="rsv-fields" id="rsv-fields" style="display:none"></div>
+          <div class="cel-msg" id="celMsgWrap"><label for="celMensaje">Mensaje para Vanessa <small>(opcional)</small></label><textarea id="celMensaje" maxlength="1000" placeholder="Escríbele unas palabras…"></textarea></div>
           <button class="rsv-send" id="rsv-send" type="button"><span id="rsv-send-t">Confirmar asistencia</span></button>
         </div>
 
@@ -856,6 +907,16 @@ body:not(.locked) .wrap{transition:none!important;box-shadow:none!important}
           <p class="rsv-gracias-t" id="rsv-gracias-t"></p>
           <p class="rsv-gracias-s" id="rsv-gracias-s"></p>
           <button class="rsv-edit" id="rsv-edit" type="button">Modificar mi respuesta</button>
+          <div class="mqr" id="mqrSec" style="display:none">
+        <p class="mqr-title">Tus códigos de acceso</p>
+        <p class="mqr-hint" id="mqrHint"></p>
+        <div class="mqr-carousel" id="mqrCarousel">
+          <button class="mqr-nav mqr-nav--prev" id="mqrPrev" type="button" aria-label="Anterior">&lsaquo;</button>
+          <div class="mqr-track" id="mqrTrack"></div>
+          <button class="mqr-nav mqr-nav--next" id="mqrNext" type="button" aria-label="Siguiente">&rsaquo;</button>
+        </div>
+        <div class="mqr-foot" id="mqrFoot"><div class="mqr-dots" id="mqrDots"></div><p class="mqr-count" id="mqrCount"></p></div>
+      </div>
         </div>
         <p class="rsv-fb" id="rsv-fb" role="status"></p>
 
@@ -869,7 +930,7 @@ body:not(.locked) .wrap{transition:none!important;box-shadow:none!important}
     <h2 class="heading">Álbum de fotos</h2>
     <div class="orn" style="margin-top:16px"><div class="orn-line" style="background:linear-gradient(to right,transparent,rgba(191,146,128,.4),transparent)"></div><div class="orn-diamond-sm" style="background:var(--gold)"></div><div class="orn-diamond" style="background:var(--gold)"></div><div class="orn-diamond-sm" style="background:var(--gold)"></div><div class="orn-line" style="background:linear-gradient(to right,transparent,rgba(191,146,128,.4),transparent)"></div></div>
     <p class="album-txt">Ayúdanos a guardar cada momento: sube aquí las fotos que tomes durante el evento.</p>
-    <!-- Álbum de Elysium: el QR abre /album → panel-invitados.vercel.app/subir/xv-vanessa-aileen-de-la-rosa -->
+    <!-- Álbum de Elysium: el QR abre /album → panel-invitados-qr.vercel.app/subir/xv-vanessa-aileen-de-la-rosa (panel Celestial) -->
     <div class="album-qr" data-fecha="2027-01-16">
       <div class="qr-img">
         <img src="qr-album.png" alt="Código QR del álbum de fotos" width="176" height="176">
@@ -1022,7 +1083,7 @@ window.addEventListener('load',function(){window.scrollTo(0,0)});
   setTimeout(function(){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})},9000);
 
   /* ---- RSVP · PANEL ---- */
-    const PANEL_API = 'https://panel-invitados.vercel.app/api/confirmar';
+    const PANEL_API = 'https://panel-invitados-qr.vercel.app/api/confirmar';
   const RSVP_URL  = 'https://xv-vanessa-aileen-de-la-rosa.vercel.app';
   const DEADLINE  = new Date(2026, 11, 31, 23, 59, 59, 999);   /* 31 dic 2026 */
   const frozen    = Date.now() > DEADLINE.getTime();
@@ -1370,64 +1431,131 @@ window.addEventListener('load',function(){window.scrollTo(0,0)});
 
 </script>
 <script>
+/* ── Celestial: códigos QR de acceso (el panel los entrega cuando se generan) ── */
+window.CelQR=(function(){
+  var LIB='https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js';
+  var sec=document.getElementById('mqrSec'),track=document.getElementById('mqrTrack'),dots=document.getElementById('mqrDots');
+  if(!sec)return{pintar:function(){},ocultar:function(){}};
+  var cards=[],idx=0,gen=0;
+  function lib(cb){
+    if(window.QRCode)return cb();
+    var sc=document.getElementById('qrcode-lib');
+    if(!sc){sc=document.createElement('script');sc.id='qrcode-lib';sc.src=LIB;document.head.appendChild(sc);}
+    sc.addEventListener('load',function(){if(window.QRCode)cb();});
+  }
+  function irA(i,suave){var c=cards[i];if(!c)return;track.scrollTo({left:c.offsetLeft-(track.clientWidth-c.clientWidth)/2,behavior:suave===false?'auto':'smooth'});}
+  function marcar(){
+    if(!cards.length)return;
+    var centro=track.scrollLeft+track.clientWidth/2,mejor=0,dist=Infinity;
+    cards.forEach(function(c,i){var d=Math.abs(c.offsetLeft+c.clientWidth/2-centro);if(d<dist){dist=d;mejor=i;}});
+    idx=mejor;
+    cards.forEach(function(c,i){c.classList.toggle('is-active',i===mejor);});
+    Array.prototype.forEach.call(dots.children,function(d,k){d.classList.toggle('is-active',k===mejor);});
+    document.getElementById('mqrCount').textContent='Pase '+(mejor+1)+' de '+cards.length;
+    document.getElementById('mqrPrev').disabled=mejor===0;
+    document.getElementById('mqrNext').disabled=mejor===cards.length-1;
+  }
+  var raf=0;
+  track.addEventListener('scroll',function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;marcar();});},{passive:true});
+  document.getElementById('mqrPrev').addEventListener('click',function(){irA(Math.max(0,idx-1));});
+  document.getElementById('mqrNext').addEventListener('click',function(){irA(Math.min(cards.length-1,idx+1));});
+  function ocultar(){gen++;sec.style.display='none';}
+  function pintar(qrs,pendientes){
+    var g=++gen,hint=document.getElementById('mqrHint'),car=document.getElementById('mqrCarousel'),foot=document.getElementById('mqrFoot');
+    track.innerHTML='';dots.innerHTML='';cards=[];
+    if(!qrs||!qrs.length){
+      if(!pendientes){sec.style.display='none';return;}
+      hint.textContent='Tus códigos de acceso aparecerán aquí cuando se acerque el evento. Vuelve a abrir tu invitación unos días antes.';
+      car.style.display='none';foot.style.display='none';sec.style.display='block';return;
+    }
+    hint.textContent=qrs.length===1?'Presenta este código en la entrada.':'Presenta un código por persona en la entrada.';
+    car.style.display='';foot.style.display='';sec.style.display='block';
+    var single=qrs.length<2;car.classList.toggle('is-single',single);foot.classList.toggle('is-single',single);
+    lib(function(){
+      if(g!==gen)return;
+      track.innerHTML='';dots.innerHTML='';cards=[];
+      qrs.forEach(function(q,i){
+        var card=document.createElement('div');card.className='mqr-card';
+        var img=document.createElement('img');img.className='mqr-img';img.alt='Código QR de '+String(q.nombre_persona||'').split(' — ')[0];img.width=150;img.height=150;card.appendChild(img);
+        var nm=document.createElement('p');nm.className='mqr-name';nm.textContent=String(q.nombre_persona||'').split(' — ')[0];card.appendChild(nm);
+        if(q.mesa){var me=document.createElement('p');me.className='mqr-mesa';me.textContent='Mesa '+q.mesa;card.appendChild(me);}
+        var cod=document.createElement('p');cod.className='mqr-code';cod.textContent='Código de respaldo';
+        var sp=document.createElement('span');sp.textContent=q.codigo;cod.appendChild(sp);card.appendChild(cod);
+        var dl=document.createElement('a');dl.className='mqr-dl';dl.textContent='Descargar';dl.download='Pase XV Vanessa Aileen - '+String(q.nombre_persona||'').split(' — ')[0]+'.png';card.appendChild(dl);
+        window.QRCode.toDataURL(q.codigo,{width:480,margin:2,errorCorrectionLevel:'M',color:{dark:'#5e2d40',light:'#FFFFFF'}},function(err,url){if(err)return;img.src=url;dl.href=url;});
+        card.addEventListener('click',function(e){if(i!==idx&&e.target!==dl)irA(i);});
+        track.appendChild(card);cards.push(card);
+        var dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label',(i+1)+'');
+        dot.addEventListener('click',function(){irA(i);});dots.appendChild(dot);
+      });
+      idx=0;requestAnimationFrame(function(){irA(0,false);marcar();});
+    });
+  }
+  return{pintar:pintar,ocultar:ocultar};
+})();
+</script>
+<script>
 (function(){
-  var API='https://panel-invitados.vercel.app/api/confirmar';
+  /* ── RSVP · panel Celestial · X pases (contador estándar) ── */
+  var API='https://panel-invitados-qr.vercel.app/api/confirmar';
   var URL_BODA='https://xv-vanessa-aileen-de-la-rosa.vercel.app';
-  var DEADLINE=new Date(2026,11,31,23,59,59,999);
-  var frozen=Date.now()>DEADLINE.getTime();
+  /* Respaldo: la fecha real la manda el panel y la invitación la sigue si la amplían */
+  var DEADLINE=new Date('2026-12-31T23:59:59-06:00');
+  var frozen=Date.now()>DEADLINE.getTime(), cerrada=false;
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var qs=new URLSearchParams(location.search);
-  var para=(qs.get('para')||'').trim();
-  var pases=parseInt(qs.get('pases'),10);if(isNaN(pases)||pases<1||pases>20)pases=1;
-  var menores=parseInt(qs.get('menores'),10);if(isNaN(menores)||menores<0||menores>20)menores=0;
+  /* Token ?i= del panel: base64url de "nombre|pases|menores" (no se corta en WhatsApp) */
+  function decodeInvite(tok){try{var b=tok.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var bin=atob(b),by=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);var p=new TextDecoder().decode(by).split('|');return {para:(p[0]||'').trim(),pases:parseInt(p[1],10)||1,menores:parseInt(p[2],10)||0}}catch(e){return null}}
+  var tok=qs.get('i')?decodeInvite(qs.get('i')):null;
+  var para=(tok&&tok.para)||(qs.get('para')||'').trim();
+  var pases=tok?tok.pases:parseInt(qs.get('pases'),10);if(isNaN(pases)||pases<1||pases>20)pases=1;
+  var menores=tok?tok.menores:parseInt(qs.get('menores'),10);if(isNaN(menores)||menores<0||menores>20)menores=0;
+  function total(){return pases+menores}
+  var usar=total();
   function $(id){return document.getElementById(id)}
   var hi=$('rsv-hi'),note=$('rsv-note'),numEl=$('rsv-pases'),menBox=$('rsv-menores-box'),menEl=$('rsv-menores');
-  var toggle=$('rsv-toggle'),yes=$('rsv-yes'),no=$('rsv-no'),asigEl=$('rsv-asig'),fields=$('rsv-fields');
-  var send=$('rsv-send'),sendT=$('rsv-send-t'),fb=$('rsv-fb');
+  var toggle=$('rsv-toggle'),yes=$('rsv-yes'),no=$('rsv-no'),fields=$('rsv-fields');
+  var cont=$('rsv-cont'),contNota=$('rsv-cont-nota'),contRow=$('rsv-cont-row'),usarEl=$('rsv-usar'),menos=$('rsv-menos'),mas=$('rsv-mas'),pie=$('rsv-cont-pie');
+  var msgEl=$('celMensaje'),send=$('rsv-send'),sendT=$('rsv-send-t'),fb=$('rsv-fb');
   var bandeja=$('rsv-bandeja'),gracias=$('rsv-gracias'),gT=$('rsv-gracias-t'),gS=$('rsv-gracias-s'),edit=$('rsv-edit');
   if(!yes||!send)return;
-  var estado=null,savedNames=[],asignados=[],choices={};
-  function setFb(t,c){fb.textContent=t;fb.className='rsv-fb'+(c?' '+c:'')}
+  var estado=null,savedNames=[];
+  function setFb(t,c){fb.textContent=t||'';fb.className='rsv-fb'+(c?' '+c:'')}
   function paint(){
     numEl.textContent=pases;
-    note.textContent=pases===1?'Hemos reservado un lugar para ti.':'Hemos reservado '+pases+' lugares en tu honor.';
-    if(menores>0){menBox.style.display='';menEl.textContent=menores}
+    if(menores>0){menBox.style.display='';menEl.textContent=menores}else menBox.style.display='none';
+    note.textContent=total()===1?'Hemos reservado un lugar para ti.':'Hemos reservado '+total()+' lugares en tu honor.';
     if(para){hi.textContent=para;hi.style.display=''}
   }
-  paint();
+  function pintaContador(){
+    var t=total(),c=frozen||cerrada;
+    usarEl.textContent=usar;
+    contNota.textContent=t===1?'Tienes 1 pase reservado.':'Tienes '+t+' pases reservados. Confirma el nombre y número de pases que vayas a ocupar.';
+    contRow.style.display=t>1?'':'none';pie.style.display=t>1?'':'none';
+    pie.textContent=usar>=t?'Usarás todos tus pases':usar+' de '+t+' pases';
+    menos.disabled=c||usar<=1;mas.disabled=c||usar>=t;
+  }
   function buildFields(){
+    [].forEach.call(fields.querySelectorAll('input'),function(inp,i){savedNames[i]=inp.value});
     fields.innerHTML='';
-    for(var i=0;i<pases;i++){
+    for(var i=0;i<usar;i++){
       var inp=document.createElement('input');inp.type='text';inp.className='rsv-input';
-      inp.placeholder=pases===1?'Tu nombre completo':'Nombre completo del invitado '+(i+1);
-      inp.autocomplete='name';inp.maxLength=60;
-      if(savedNames[i])inp.value=savedNames[i];
+      inp.placeholder=usar===1?'Tu nombre completo':'Nombre completo del invitado '+(i+1);
+      inp.autocomplete='off';inp.maxLength=60;inp.disabled=frozen||cerrada;
+      inp.value=savedNames[i]||'';
+      inp.addEventListener('input',function(){this.classList.remove('falta')});
       fields.appendChild(inp);
     }
   }
   function selectRsvp(v){
     estado=v;yes.classList.toggle('on',v==='confirmado');no.classList.toggle('on',v==='declino');
-    if(v==='confirmado'){buildFields();fields.style.display=''}else{fields.innerHTML='';fields.style.display='none'}
+    if(v==='confirmado'){cont.style.display='';pintaContador();buildFields();fields.style.display=''}
+    else{cont.style.display='none';fields.style.display='none'}
   }
-  yes.addEventListener('click',function(){if(!frozen)selectRsvp('confirmado')});
-  no.addEventListener('click',function(){if(!frozen)selectRsvp('declino')});
-  function renderAsig(){
-    asigEl.innerHTML='';
-    asignados.forEach(function(nm,i){
-      var card=document.createElement('div');card.className='rsv-person';
-      var n=document.createElement('div');n.className='rsv-person-n';n.textContent=nm;
-      var t=document.createElement('div');t.className='rsv-person-t';
-      [['yes','Asistiré'],['no','No asistiré']].forEach(function(p){
-        var b=document.createElement('button');b.type='button';b.className='rsv-mini'+(choices[i]===p[0]?' on':'');b.textContent=p[1];b.disabled=frozen;
-        b.addEventListener('click',function(){if(frozen)return;choices[i]=p[0];renderAsig()});
-        t.appendChild(b);
-      });
-      card.appendChild(n);card.appendChild(t);asigEl.appendChild(card);
-    });
-  }
-  function activarAsignados(list){
-    asignados=list.slice();toggle.style.display='none';fields.style.display='none';fields.innerHTML='';asigEl.style.display='flex';renderAsig();
-  }
+  menos.addEventListener('click',function(){if(frozen||cerrada||usar<=1)return;usar--;pintaContador();buildFields();setFb('')});
+  mas.addEventListener('click',function(){if(frozen||cerrada||usar>=total())return;usar++;pintaContador();buildFields();setFb('')});
+  yes.addEventListener('click',function(){if(!frozen&&!cerrada){selectRsvp('confirmado');setFb('')}});
+  no.addEventListener('click',function(){if(!frozen&&!cerrada){selectRsvp('declino');setFb('')}});
   function mostrarGracias(est,nombres){
     if(est==='confirmado'){
       gT.textContent='¡Gracias por confirmar!';
@@ -1435,10 +1563,11 @@ window.addEventListener('load',function(){window.scrollTo(0,0)});
     }else{
       gT.textContent='Gracias por avisarnos';
       gS.textContent='Lamentamos que no puedas acompañarnos. Te vamos a extrañar.';
+      if(window.CelQR)CelQR.ocultar();
     }
-    bandeja.style.display='none';gracias.style.display='';
+    bandeja.style.display='none';gracias.style.display='';edit.disabled=frozen||cerrada;setFb('');
   }
-  edit.addEventListener('click',function(){if(frozen)return;gracias.style.display='none';bandeja.style.display='';setFb('')});
+  edit.addEventListener('click',function(){if(frozen||cerrada)return;gracias.style.display='none';bandeja.style.display='';setFb('')});
   function confetti(){
     if(RM)return;
     var cols=['#B76E79','#C0C0C0','#F7E7CE','#ffddcf','#8a4552','#ffffff'];
@@ -1451,61 +1580,76 @@ window.addEventListener('load',function(){window.scrollTo(0,0)});
       a.onfinish=(function(el){return function(){el.remove()}})(c);
     }
   }
-  if(frozen){
-    yes.disabled=no.disabled=send.disabled=edit.disabled=true;
+  function congelar(msg){
+    yes.disabled=no.disabled=send.disabled=edit.disabled=menos.disabled=mas.disabled=true;
+    if(msgEl)msgEl.disabled=true;
+    [].forEach.call(fields.querySelectorAll('input'),function(i){i.disabled=true});
     sendT.textContent='Confirmaciones cerradas';
-    setFb('La fecha límite para confirmar ya pasó.','err');
+    setFb(msg||'La fecha límite para confirmar ya pasó.','err');
   }
-  if(para){
+  function anular(msg){cerrada=true;$('rsv-pases').parentNode.parentNode.style.display='none';congelar(msg);sendT.textContent='Confirmar asistencia'}
+  paint();
+  if(!para){
+    anular('Abre el enlace personalizado que te enviaron para confirmar tu asistencia.');
+  }else{
+    yes.disabled=no.disabled=send.disabled=true;
     fetch(API+'?nombre='+encodeURIComponent(para)+'&url_boda='+encodeURIComponent(URL_BODA))
       .then(function(r){return r.json()})
       .then(function(resp){
-        var d=resp&&resp.invitado;if(!d)return;
-        if(typeof d.pases==='number'&&d.pases>0&&d.pases<=20){pases=d.pases;paint()}
-        var respondido=d.estado==='confirmado'||d.estado==='declino';
-        if(Array.isArray(d.nombres_asignados)&&d.nombres_asignados.length){
-          var lower=(d.nombres_confirmados||[]).map(function(s){return String(s).toLowerCase().trim()});
-          activarAsignados(d.nombres_asignados);
-          if(respondido){
-            asignados.forEach(function(nm,i){choices[i]=d.estado==='declino'?'no':(lower.indexOf(nm.toLowerCase().trim())>=0?'yes':'no')});
-            renderAsig();sendT.textContent='Actualizar respuesta';
-            mostrarGracias(d.estado,d.estado==='confirmado'?(d.nombres_confirmados||[]):[]);
-          }
-          return;
-        }
-        if(respondido){
-          savedNames=d.nombres_confirmados||[];
+        var boda=resp&&resp.boda;
+        if(boda&&boda.fecha_limite_rsvp){DEADLINE=new Date(boda.fecha_limite_rsvp);frozen=Date.now()>DEADLINE.getTime()}
+        var d=resp&&resp.invitado;
+        /* Si el panel no la conoce (o la borraron) no se deja confirmar */
+        if(!d){anular('No encontramos tu invitación. Pide a la familia de la quinceañera que te envíe tu enlace de nuevo.');return}
+        if(d.nombre){para=String(d.nombre)}
+        if(typeof d.pases==='number'&&d.pases>0&&d.pases<=20)pases=d.pases;
+        menores=Math.max(0,Math.min(20,d.pases_menores||0));
+        usar=total();paint();
+        if(msgEl&&d.mensaje)msgEl.value=d.mensaje;
+        yes.disabled=no.disabled=send.disabled=false;
+        if(d.estado==='confirmado'||d.estado==='declino'){
+          savedNames=(d.nombres_confirmados||[]).slice();
+          if(d.estado==='confirmado')usar=Math.max(1,Math.min(total(),savedNames.length||total()));
           selectRsvp(d.estado);sendT.textContent='Actualizar respuesta';
-          mostrarGracias(d.estado,savedNames);
+          mostrarGracias(d.estado,d.estado==='confirmado'?savedNames:[]);
+          if(d.estado==='confirmado'&&window.CelQR){var qrs=(resp&&resp.qrs)||[];CelQR.pintar(qrs,!qrs.length&&!(boda&&boda.qrs_generados_en))}
         }
-      }).catch(function(){});
+        if(frozen)congelar();
+      })
+      .catch(function(){
+        yes.disabled=no.disabled=send.disabled=false;
+        if(frozen)congelar();
+      });
   }
   send.addEventListener('click',function(){
-    if(frozen)return;
-    var nombres=[],est;
-    if(asignados.length){
-      var faltan=asignados.filter(function(_,i){return !choices[i]}).length;
-      if(faltan){setFb('Responde por cada invitado ('+faltan+' pendiente'+(faltan===1?'':'s')+').','err');return}
-      nombres=asignados.filter(function(_,i){return choices[i]==='yes'});
-      est=nombres.length?'confirmado':'declino';
-    }else{
-      if(!estado){setFb('Elige si asistirás o no.','err');return}
-      est=estado;
-      if(est==='confirmado'){
-        [].forEach.call(fields.querySelectorAll('input'),function(i){var v=i.value.trim();if(v)nombres.push(v)});
-        if(!nombres.length){setFb('Escribe al menos un nombre.','err');return}
+    if(frozen||cerrada||!para)return;
+    var nombres=[],est=estado;
+    if(!est){setFb('Elige si asistirás o no.','err');return}
+    if(est==='confirmado'){
+      var ins=fields.querySelectorAll('input'),primero=null;
+      [].forEach.call(ins,function(i){var v=i.value.trim();if(v)nombres.push(v)});
+      if(nombres.length<usar){
+        var faltan=usar-nombres.length;
+        [].forEach.call(ins,function(i){var vacio=!i.value.trim();i.classList.toggle('falta',vacio);if(vacio&&!primero)primero=i});
+        setFb(usar===1?'Escribe tu nombre completo.':'Elegiste '+usar+' pases pero escribiste '+nombres.length+(nombres.length===1?' nombre':' nombres')+'. Escribe '+(faltan===1?'el nombre que falta':'los '+faltan+' nombres que faltan')+' o baja el contador a los pases que vas a ocupar.','err');
+        if(primero)primero.focus();
+        return;
       }
     }
     send.disabled=true;setFb('Enviando…');
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({nombre:para||(nombres[0]||'Invitado'),url_boda:URL_BODA,estado:est,pases_confirmados:est==='confirmado'?nombres.length:0,nombres_confirmados:est==='confirmado'?nombres:[]})})
+      body:JSON.stringify({nombre:para,url_boda:URL_BODA,estado:est,pases_confirmados:est==='confirmado'?nombres.length:0,
+        nombres_confirmados:est==='confirmado'?nombres:[],mensaje:msgEl?(msgEl.value.trim()||null):undefined})})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(d){return{ok:r.ok,d:d}})})
       .then(function(res){
         send.disabled=false;
-        if(!res.ok||(res.d&&res.d.ok===false)){setFb('No pudimos registrar tu respuesta. Intenta de nuevo.','err');return}
+        var err=res.d&&res.d.error;
+        if(err==='rsvp_cerrado'){frozen=true;congelar();return}
+        if(err==='invitacion_no_disponible'){anular('Esta invitación ya no está activa. Pide a la familia de la quinceañera que te envíe un enlace nuevo.');return}
+        if(!res.ok||!res.d||res.d.ok===false){setFb('No pudimos registrar tu respuesta. Intenta de nuevo.','err');return}
         savedNames=nombres;sendT.textContent='Actualizar respuesta';setFb('');
         mostrarGracias(est,nombres);
-        if(est==='confirmado')confetti();
+        if(est==='confirmado'){if(window.CelQR)CelQR.pintar(res.d.qrs||[],res.d.qrs_pendientes);confetti()}
       })
       .catch(function(){send.disabled=false;setFb('Sin conexión. Intenta de nuevo.','err')});
   });
@@ -2041,6 +2185,85 @@ window.addEventListener('load',function(){window.scrollTo(0,0)});
   secs.forEach(function(s){io.observe(s)});
 })();
 
+</script>
+<script>window.ELY_LIMITE={"url": "https://xv-vanessa-aileen-de-la-rosa.vercel.app", "base": "2026-12-31", "tz": "America/Mexico_City", "viejas": [["31 de Diciembre · 2026", "{d} de {Mes} · {a}"]]};</script>
+<script>
+/* ELYSIUM FECHA LÍMITE v1 — todos los textos de la fecha límite siguen la fecha
+   del panel Celestial: si la amplían desde el panel, la invitación la muestra sola.
+   Config en window.ELY_LIMITE = { url, base:'YYYY-MM-DD', tz, viejas:[[texto, plantilla], ...] } */
+(function(){
+  var C = window.ELY_LIMITE; if (!C || !window.fetch) return;
+  var ES_M = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var ES_MC = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var ES_D = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  var EN_M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var EN_MC = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var EN_D = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function partes(t){
+    var o = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: C.tz || 'America/Mexico_City', year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short' })
+      .formatToParts(new Date(t)).forEach(function(p){ o[p.type] = p.value; });
+    return { d: +o.day, m: +o.month - 1, a: +o.year, w: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday) };
+  }
+  function th(n){ var v = n % 100; return n + ((v > 10 && v < 14) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')); }
+  function fmt(tpl, p){
+    var k = { d: p.d, dd: (p.d < 10 ? '0' : '') + p.d, m1: p.m + 1, mm: (p.m < 9 ? '0' : '') + (p.m + 1), mes: ES_M[p.m], Mes: ES_M[p.m].charAt(0).toUpperCase() + ES_M[p.m].slice(1), mesc: ES_MC[p.m],
+              a: p.a, dia: ES_D[p.w], month: EN_M[p.m], mon: EN_MC[p.m], weekday: EN_D[p.w], th: th(p.d) };
+    return tpl.replace(/\{(\w+)\}/g, function(_, x){ return k[x] != null ? k[x] : _; });
+  }
+  function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  var reglas = [];
+  function aplicar(txt){
+    if (!txt || txt.length < 4) return txt;
+    for (var i = 0; i < reglas.length; i++){
+      var r = reglas[i];
+      txt = txt.replace(r.re, function(_, pre, hit){
+        var out = r.nuevo;
+        if (hit === hit.toUpperCase() && hit !== hit.toLowerCase()) out = out.toUpperCase();
+        else if (hit.charAt(0) !== hit.charAt(0).toLowerCase()) out = out.charAt(0).toUpperCase() + out.slice(1);
+        return pre + out;
+      });
+    }
+    return txt;
+  }
+  var ATTR = /^(data-|title$|aria-label$|alt$|placeholder$|content$)/;
+  function enElemento(el){
+    for (var i = 0; i < el.attributes.length; i++){
+      var at = el.attributes[i];
+      if (ATTR.test(at.name)){ var x = aplicar(at.value); if (x !== at.value) el.setAttribute(at.name, x); }
+    }
+  }
+  function recorrer(root){
+    if (root.nodeType === 3){ var v = aplicar(root.nodeValue); if (v !== root.nodeValue) root.nodeValue = v; return; }
+    if (root.nodeType !== 1) return;
+    if (/^(SCRIPT|STYLE)$/.test(root.tagName)) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())){ var y = aplicar(n.nodeValue); if (y !== n.nodeValue) n.nodeValue = y; }
+    enElemento(root);
+    var els = root.querySelectorAll('*');
+    for (var j = 0; j < els.length; j++) enElemento(els[j]);
+  }
+  fetch('https://panel-invitados-qr.vercel.app/api/confirmar?solo_boda=1&url_boda=' + encodeURIComponent(C.url))
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var iso = j && j.boda && j.boda.fecha_limite_rsvp; if (!iso) return;
+      var p = partes(iso), b = C.base ? C.base.split('-') : null;
+      if (b && +b[0] === p.a && +b[1] === p.m + 1 && +b[2] === p.d) return;   // misma fecha: nada que cambiar
+      (C.viejas || []).forEach(function(v){
+        reglas.push({ re: new RegExp('(^|[^0-9A-Za-zÀ-ÿ])(' + esc(v[0]) + ')(?![0-9A-Za-zÀ-ÿ])', 'gi'), nuevo: fmt(v[1], p) });
+      });
+      recorrer(document.head); recorrer(document.body);
+      /* Textos que se pintan después (cambio de idioma, RSVP, etc.) */
+      new MutationObserver(function(ms){
+        ms.forEach(function(m){
+          if (m.type === 'characterData') recorrer(m.target);
+          else if (m.type === 'attributes') enElemento(m.target);
+          else m.addedNodes.forEach(recorrer);
+        });
+      }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['data-en', 'data-es', 'data-en-html', 'title', 'aria-label', 'placeholder'] });
+    })
+    .catch(function(){});
+})();
 </script>
 </body>
 </html>
