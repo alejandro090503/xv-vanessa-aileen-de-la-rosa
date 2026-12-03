@@ -661,6 +661,8 @@ body:not(.locked) .wrap{transition:none!important;box-shadow:none!important}
 .rsv-cont-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);font-family:'Jost',sans-serif;font-size:1.5rem;line-height:1;color:var(--deep);cursor:pointer;touch-action:manipulation}
 .rsv-cont-btn:disabled{opacity:.35;cursor:not-allowed}
 .rsv-cont-num{font-family:'Cinzel',serif;font-weight:600;font-size:2.4rem;min-width:44px;color:var(--deep)}
+.rsv-cont-lbl{display:block;font-family:'Cinzel',serif;font-weight:600;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--deep);margin:12px 0 6px}
+.rsv-fields-lbl{font-family:'Cinzel',serif;font-weight:600;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--deep);margin:14px 0 4px;text-align:left}
 .rsv-cont-pie{font-family:'Jost',sans-serif;font-weight:500;font-size:.9rem;color:var(--deep);margin-top:6px}
 .rsv-input.falta{border-color:#8a2e3a;box-shadow:0 0 0 3px rgba(138,46,58,.15)}
 .cel-msg{margin:18px 0 4px}
@@ -890,10 +892,19 @@ body:not(.locked) .wrap{transition:none!important;box-shadow:none!important}
           <div class="rsv-asig" id="rsv-asig" style="display:none"></div>
           <div class="rsv-cont" id="rsv-cont" style="display:none">
             <p class="rsv-cont-nota" id="rsv-cont-nota"></p>
+            <span class="rsv-cont-lbl" id="rsv-lbl-a" style="display:none">Adultos</span>
             <div class="rsv-cont-row" id="rsv-cont-row">
               <button class="rsv-cont-btn" id="rsv-menos" type="button" aria-label="Un pase menos">−</button>
               <span class="rsv-cont-num" id="rsv-usar" aria-live="polite">1</span>
               <button class="rsv-cont-btn" id="rsv-mas" type="button" aria-label="Un pase más">+</button>
+            </div>
+            <div id="rsv-cont-m" style="display:none">
+              <span class="rsv-cont-lbl">Menores</span>
+              <div class="rsv-cont-row">
+                <button class="rsv-cont-btn" id="rsv-menos-m" type="button" aria-label="Un menor menos">−</button>
+                <span class="rsv-cont-num" id="rsv-usar-m" aria-live="polite">0</span>
+                <button class="rsv-cont-btn" id="rsv-mas-m" type="button" aria-label="Un menor más">+</button>
+              </div>
             </div>
             <p class="rsv-cont-pie" id="rsv-cont-pie"></p>
           </div>
@@ -1516,6 +1527,7 @@ window.CelQR=(function(){
   var hi=$('rsv-hi'),note=$('rsv-note'),numEl=$('rsv-pases'),menBox=$('rsv-menores-box'),menEl=$('rsv-menores');
   var toggle=$('rsv-toggle'),yes=$('rsv-yes'),no=$('rsv-no'),fields=$('rsv-fields');
   var cont=$('rsv-cont'),contNota=$('rsv-cont-nota'),contRow=$('rsv-cont-row'),usarEl=$('rsv-usar'),menos=$('rsv-menos'),mas=$('rsv-mas'),pie=$('rsv-cont-pie');
+  var lblA=$('rsv-lbl-a'),contM=$('rsv-cont-m'),usarMEl=$('rsv-usar-m'),menosM=$('rsv-menos-m'),masM=$('rsv-mas-m'),usarM=0,SUF=' (menor)';
   var msgEl=$('celMensaje'),send=$('rsv-send'),sendT=$('rsv-send-t'),fb=$('rsv-fb');
   var bandeja=$('rsv-bandeja'),gracias=$('rsv-gracias'),gT=$('rsv-gracias-t'),gS=$('rsv-gracias-s'),edit=$('rsv-edit');
   if(!yes||!send)return;
@@ -1527,24 +1539,47 @@ window.CelQR=(function(){
     note.textContent=total()===1?'Hemos reservado un lugar para ti.':'Hemos reservado '+total()+' lugares en tu honor.';
     if(para){hi.textContent=para;hi.style.display=''}
   }
+  function usarA(){return usar-usarM}
   function pintaContador(){
     var t=total(),c=frozen||cerrada;
-    usarEl.textContent=usar;
-    contNota.textContent=t===1?'Tienes 1 pase reservado.':'Tienes '+t+' pases reservados. Confirma el nombre y número de pases que vayas a ocupar.';
-    contRow.style.display=t>1?'':'none';pie.style.display=t>1?'':'none';
+    if(menores>0){
+      var a=usarA();
+      usarEl.textContent=a;usarMEl.textContent=usarM;
+      contNota.textContent='Tienes '+t+' pases reservados: '+pases+(pases===1?' adulto':' adultos')+' y '+menores+(menores===1?' menor':' menores')+'. Confirma el nombre de quienes asistirán.';
+      lblA.style.display='';contM.style.display='';contRow.style.display='';pie.style.display='';
+      menos.disabled=c||a<=1;mas.disabled=c||a>=pases;
+      menosM.disabled=c||usarM<=0;masM.disabled=c||usarM>=menores;
+    }else{
+      usarEl.textContent=usar;lblA.style.display='none';contM.style.display='none';
+      contNota.textContent=t===1?'Tienes 1 pase reservado.':'Tienes '+t+' pases reservados. Confirma el nombre y número de pases que vayas a ocupar.';
+      contRow.style.display=t>1?'':'none';pie.style.display=t>1?'':'none';
+      menos.disabled=c||usar<=1;mas.disabled=c||usar>=t;
+    }
     pie.textContent=usar>=t?'Usarás todos tus pases':usar+' de '+t+' pases';
-    menos.disabled=c||usar<=1;mas.disabled=c||usar>=t;
   }
+  var savedM=[];
+  function campo(ph,val){
+    var inp=document.createElement('input');inp.type='text';inp.className='rsv-input';
+    inp.placeholder=ph;inp.autocomplete='off';inp.maxLength=60;inp.disabled=frozen||cerrada;
+    inp.value=val||'';
+    inp.addEventListener('input',function(){this.classList.remove('falta')});
+    fields.appendChild(inp);return inp;
+  }
+  function etiqueta(t){var l=document.createElement('p');l.className='rsv-fields-lbl';l.textContent=t;fields.appendChild(l)}
   function buildFields(){
-    [].forEach.call(fields.querySelectorAll('input'),function(inp,i){savedNames[i]=inp.value});
+    [].forEach.call(fields.querySelectorAll('input'),function(inp){
+      if(inp.dataset.m!=null)savedM[+inp.dataset.m]=inp.value;else savedNames[+inp.dataset.a]=inp.value;
+    });
     fields.innerHTML='';
-    for(var i=0;i<usar;i++){
-      var inp=document.createElement('input');inp.type='text';inp.className='rsv-input';
-      inp.placeholder=usar===1?'Tu nombre completo':'Nombre completo del invitado '+(i+1);
-      inp.autocomplete='off';inp.maxLength=60;inp.disabled=frozen||cerrada;
-      inp.value=savedNames[i]||'';
-      inp.addEventListener('input',function(){this.classList.remove('falta')});
-      fields.appendChild(inp);
+    var a=menores>0?usarA():usar;
+    if(menores>0&&usarM>0)etiqueta(a===1?'Adulto':'Adultos');
+    for(var i=0;i<a;i++){
+      var ph=menores>0?'Nombre del adulto '+(i+1):(usar===1?'Tu nombre completo':'Nombre completo del invitado '+(i+1));
+      campo(ph,savedNames[i]).dataset.a=i;
+    }
+    if(menores>0&&usarM>0){
+      etiqueta(usarM===1?'Menor':'Menores');
+      for(var j=0;j<usarM;j++)campo('Nombre del menor '+(j+1),savedM[j]).dataset.m=j;
     }
   }
   function selectRsvp(v){
@@ -1552,14 +1587,16 @@ window.CelQR=(function(){
     if(v==='confirmado'){cont.style.display='';pintaContador();buildFields();fields.style.display=''}
     else{cont.style.display='none';fields.style.display='none'}
   }
-  menos.addEventListener('click',function(){if(frozen||cerrada||usar<=1)return;usar--;pintaContador();buildFields();setFb('')});
-  mas.addEventListener('click',function(){if(frozen||cerrada||usar>=total())return;usar++;pintaContador();buildFields();setFb('')});
+  menos.addEventListener('click',function(){if(frozen||cerrada||(menores>0?usarA()<=1:usar<=1))return;usar--;pintaContador();buildFields();setFb('')});
+  mas.addEventListener('click',function(){if(frozen||cerrada||(menores>0?usarA()>=pases:usar>=total()))return;usar++;pintaContador();buildFields();setFb('')});
+  menosM.addEventListener('click',function(){if(frozen||cerrada||usarM<=0)return;usarM--;usar--;pintaContador();buildFields();setFb('')});
+  masM.addEventListener('click',function(){if(frozen||cerrada||usarM>=menores)return;usarM++;usar++;pintaContador();buildFields();setFb('')});
   yes.addEventListener('click',function(){if(!frozen&&!cerrada){selectRsvp('confirmado');setFb('')}});
   no.addEventListener('click',function(){if(!frozen&&!cerrada){selectRsvp('declino');setFb('')}});
   function mostrarGracias(est,nombres){
     if(est==='confirmado'){
       gT.textContent='¡Gracias por confirmar!';
-      gS.textContent=nombres.length===1?'Te esperamos, '+nombres[0]+'.':'Confirmamos '+nombres.length+' lugares: '+nombres.join(', ')+'.';
+      gS.textContent=nombres.length===1?'Te esperamos, '+String(nombres[0]).replace(SUF,'')+'.':'Confirmamos '+nombres.length+' lugares: '+nombres.map(function(n){return String(n).replace(SUF,'')}).join(', ')+'.';
     }else{
       gT.textContent='Gracias por avisarnos';
       gS.textContent='Lamentamos que no puedas acompañarnos. Te vamos a extrañar.';
@@ -1604,14 +1641,19 @@ window.CelQR=(function(){
         if(d.nombre){para=String(d.nombre)}
         if(typeof d.pases==='number'&&d.pases>0&&d.pases<=20)pases=d.pases;
         menores=Math.max(0,Math.min(20,d.pases_menores||0));
-        usar=total();paint();
+        usar=total();usarM=menores;paint();
         if(msgEl&&d.mensaje)msgEl.value=d.mensaje;
         yes.disabled=no.disabled=send.disabled=false;
         if(d.estado==='confirmado'||d.estado==='declino'){
-          savedNames=(d.nombres_confirmados||[]).slice();
-          if(d.estado==='confirmado')usar=Math.max(1,Math.min(total(),savedNames.length||total()));
+          var todos=(d.nombres_confirmados||[]).slice();
+          savedNames=todos.filter(function(n){return String(n).slice(-SUF.length)!==SUF});
+          savedM=todos.filter(function(n){return String(n).slice(-SUF.length)===SUF}).map(function(n){return String(n).slice(0,-SUF.length)});
+          if(d.estado==='confirmado'&&todos.length){
+            if(menores>0){usarM=Math.min(menores,savedM.length);usar=Math.max(1,Math.min(pases,savedNames.length))+usarM}
+            else usar=Math.max(1,Math.min(total(),todos.length));
+          }
           selectRsvp(d.estado);sendT.textContent='Actualizar respuesta';
-          mostrarGracias(d.estado,d.estado==='confirmado'?savedNames:[]);
+          mostrarGracias(d.estado,d.estado==='confirmado'?(d.nombres_confirmados||[]):[]);
           if(d.estado==='confirmado'&&window.CelQR){var qrs=(resp&&resp.qrs)||[];CelQR.pintar(qrs,!qrs.length&&!(boda&&boda.qrs_generados_en))}
         }
         if(frozen)congelar();
@@ -1627,7 +1669,7 @@ window.CelQR=(function(){
     if(!est){setFb('Elige si asistirás o no.','err');return}
     if(est==='confirmado'){
       var ins=fields.querySelectorAll('input'),primero=null;
-      [].forEach.call(ins,function(i){var v=i.value.trim();if(v)nombres.push(v)});
+      [].forEach.call(ins,function(i){var v=i.value.trim();if(v)nombres.push(i.dataset.m!=null?v+SUF:v)});
       if(nombres.length<usar){
         var faltan=usar-nombres.length;
         [].forEach.call(ins,function(i){var vacio=!i.value.trim();i.classList.toggle('falta',vacio);if(vacio&&!primero)primero=i});
